@@ -111,7 +111,7 @@ variable "enable_vpc_cni_prefix_delegation" {
 
 variable "enable_vpc_cni_network_policy" {
   type        = bool
-  default     = true
+  default     = false
   description = "Whether the vpc-cni addon enforces Kubernetes NetworkPolicy (enableNetworkPolicy). Enforcement applies to every NetworkPolicy in the cluster."
 }
 
