@@ -273,13 +273,16 @@ module "eks" {
     vpc-cni = {
       most_recent    = true
       before_compute = true
-      configuration_values = jsonencode({
+      configuration_values = jsonencode(merge({
         env = merge(var.enable_vpc_cni_prefix_delegation ? {
           # Reference docs https://docs.aws.amazon.com/eks/latest/userguide/cni-increase-ip-addresses.html
           ENABLE_PREFIX_DELEGATION = "true"
           WARM_PREFIX_TARGET       = "1"
         } : {})
-      })
+        }, var.enable_vpc_cni_network_policy ? {
+        # Reference docs https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy.html
+        enableNetworkPolicy = "true"
+      } : {}))
     }
   }
 

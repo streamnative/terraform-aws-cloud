@@ -109,6 +109,12 @@ variable "enable_vpc_cni_prefix_delegation" {
   description = "Whether set ENABLE_PREFIX_DELEGATION for vpc-cni addon"
 }
 
+variable "enable_vpc_cni_network_policy" {
+  type        = bool
+  default     = false
+  description = "Whether the vpc-cni addon enforces Kubernetes NetworkPolicy (enableNetworkPolicy). Enforcement applies to every NetworkPolicy in the cluster."
+}
+
 
 // eks endpoint
 variable "disable_public_eks_endpoint" {
