@@ -1,5 +1,7 @@
 # Changelog
 
+Releases after 4.11.0 are the repository's `vX.Y.Z` tags; each tag's message lists its changes.
+
 ## [4.11.0](https://github.com/streamnative/terraform-aws-cloud/compare/v4.10.0...v4.11.0) (2026-09-05)
 
 

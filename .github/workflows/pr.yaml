@@ -2,8 +2,6 @@ name: PR
 
 on:
   pull_request:
-    branches:
-      - '*'
     types:
       - opened
       - reopened
@@ -11,17 +9,26 @@ on:
       - synchronize
 
 permissions:
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  assign-author:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: toshimaru/auto-author-assign@v2.1.1
-
   title-check:
+    name: "title-check"
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
+      - name: Check the title follows Conventional Commits
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9._/-]+\))?!?: .+'
+          if [[ "$TITLE" =~ $re ]]; then
+            echo "Title follows Conventional Commits."
+          else
+            echo "::error::PR title must follow Conventional Commits, e.g. 'feat(eks): add node group labels' or 'fix: handle empty zones'."
+            exit 1
+          fi
