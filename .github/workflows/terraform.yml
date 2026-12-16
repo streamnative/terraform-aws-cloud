@@ -9,10 +9,15 @@ env:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   fmt:
     name: "fmt"
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,6 +36,7 @@ jobs:
   validate:
     name: "validate"
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       matrix:
         terraform_version: ["1.5.5"]
